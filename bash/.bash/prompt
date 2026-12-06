@@ -1,0 +1,48 @@
+# Оригинал (zsh):
+#   ┌──[chroot─][venv─](user㉿host)-[path]
+#   └──$
+# Обрезка пути через PROMPT_DIRTRIM=4 (аналог %-1~/…/%4~ из zsh):
+#   при глубине > 4 показывается ".../a/b/c/d".
+
+VIRTUAL_ENV_DISABLE_PROMPT=1   # не даём virtualenv портить PS1
+PROMPT_DIRTRIM=4               # обрезка \w до 4 последних компонентов
+
+configure_prompt() {
+    # local prompt_symbol='㉿'
+    # [[ $EUID -eq 0 ]] && prompt_symbol='💀'
+    
+    local prompt_symbol=$'\uf1fa '
+    [[ $EUID -eq 0 ]] && prompt_symbol='💀'
+
+
+    local border user_color host_color sym
+    local reset='\[\e[0m\]'
+
+    if [[ $EUID -eq 0 ]]; then
+        # root: синие рамки, синий ник, красный #
+        border='\[\e[34m\]'
+        user_color='\[\e[1;34m\]'
+        host_color='\[\e[1;34m\]'
+        sym='\[\e[1;31m\]#'
+    else
+        # обычный: зелёные рамки, красный ник, синий $
+        border='\[\e[32m\]'
+        user_color='\[\e[1;33m\]'
+        host_color='\[\e[1;33m\]'
+        sym='\[\e[1;34m\]$'
+    fi
+
+    # Индикаторы chroot и virtualenv (в цвете рамки, как в оригинале)
+    local chroot=''
+    [[ -n $debian_chroot ]] && chroot="($debian_chroot)─"
+    local venv=''
+    [[ -n $VIRTUAL_ENV ]] && venv="($(basename "$VIRTUAL_ENV"))─"
+
+    # Строка 1
+    PS1="${border}┌──${chroot}${venv}(${user_color}\u${border}${prompt_symbol}${host_color}\h${border})-[${reset}\w${border}]${reset}\n"
+    # Строка 2
+    PS1+="${border}└──${sym}${reset} "
+}
+
+# Добавляем в конец PROMPT_COMMAND, чтобы промпт вычислялся последним
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }configure_prompt"

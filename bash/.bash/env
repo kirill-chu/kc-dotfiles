@@ -1,0 +1,25 @@
+# Firefox на Wayland
+if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+    export MOZ_ENABLE_WAYLAND=1
+fi
+
+# PATH: локальные бинарники, nvim, pip --user
+export PATH="$HOME/bin:/opt/nvim-linux-x86_64/bin:$HOME/.local/bin:$PATH"
+
+export TERMINAL="alacritty"
+# Редактор (ewrap — ваш выбор; замените на vim, если нужно)
+# export VISUAL="nvim"
+export VISUAL="ewrap"
+export EDITOR="$VISUAL"
+
+# Прокси / no_proxy
+# export NO_PROXY="localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,vbr.p-77fe-1.pr.vmw.selectel.ru"
+# export ALL_PROXY=socks5://127.0.0.1:800
+# export HTTP_PROXY=http://127.0.0.1:801
+# export HTTPS_PROXY=http://127.0.0.1:801
+
+# libvirt
+export LIBVIRT_DEFAULT_URI=qemu:///system
+
+# env-скрипт от pip --user (если есть)
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"

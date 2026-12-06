@@ -1,0 +1,15 @@
+# По умолчанию в Bash (emacs-режим) уже работают:
+#   C-a / C-e / C-r / M-. / C-w / C-k / C-u / C-l
+# Поэтому их переносить не нужно. Ниже — только то, чего нет по умолчанию.
+
+# Alt+Left / Alt+Right — движение по словам (в zsh: ^[[1;3D/^[[1;3C)
+bind '"\e[1;3D": backward-word'
+bind '"\e[1;3C": forward-word'
+
+# Ctrl+Left / Ctrl+Right — то же самое (удобно в Alacritty)
+bind '"\e[1;5D": backward-word'
+bind '"\e[1;5C": forward-word'
+
+# Не зацикливаться на одном совпадении при автодополнении
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'

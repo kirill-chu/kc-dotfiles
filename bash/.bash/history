@@ -1,0 +1,13 @@
+HISTSIZE=1000
+HISTFILESIZE=1000
+HISTFILE=~/.bash_history
+
+# Игнорировать дубли и команды, начинающиеся с пробела
+HISTCONTROL=ignoredups:erasedups:ignorespace
+# Не сохранять в историю одни и те же команды подряд
+HISTIGNORE='ls:ll:la:cd:pwd:exit:clear'
+
+# Дописывать историю, а не перезаписывать; шарить между сессиями
+shopt -s histappend
+# Записывать каждую команду сразу (аналог zsh sharehistory)
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"

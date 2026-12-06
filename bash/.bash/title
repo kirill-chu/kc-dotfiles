@@ -1,0 +1,21 @@
+# precmd-часть (в покое) — через PROMPT_COMMAND (надёжно).
+# preexec-часть (во время команды) — через DEBUG trap.
+# ВНИМАНИЕ: DEBUG trap в Bash — компромисс; если нужно идеально,
+# поставьте https://github.com/rcaloras/bash-preexec и используйте
+# preexec_functions/precmd_functions.
+
+_xterm_title_precmd() {
+    printf '\033]0;bash: %s\a' "${PWD/#$HOME/~}"
+}
+
+_xterm_title_preexec() {
+    # Пропускаем вызовы самого PROMPT_COMMAND и наших функций
+    case "$BASH_COMMAND" in
+        _xterm_title_*|*PROMPT_COMMAND*|__bp_*|__vte_*)
+            return 0 ;;
+    esac
+    printf '\033]0;%s\a' "$BASH_COMMAND"
+}
+
+trap '_xterm_title_preexec' DEBUG
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }_xterm_title_precmd"

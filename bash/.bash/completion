@@ -1,0 +1,15 @@
+if ! shopt -oq posix; then
+    if [ -f /usr/share/bash-completion/bash_completion ]; then
+        . /usr/share/bash-completion/bash_completion
+    elif [ -f /etc/bash_completion ]; then
+        . /etc/bash_completion
+    fi
+fi
+
+# kubectl completion (было: kubectl completion zsh)
+if command -v kubectl >/dev/null 2>&1; then
+    source <(kubectl completion bash)
+    # Алиас k для kubectl + автодополнение для алиаса
+    alias k=kubectl
+    complete -o default -F __start_kubectl k
+fi
