@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+if [ -n "$TMUX" ] ; then
+    # tmux session running
+    tmux split-window -h "vim \"$*\""
+else
+    # Check if it runs from kubectl edit
+    if [[ "$1" == *kubectl-edit-* ]] || [[ "$1" == *kube-edit-* ]] || [[ "$@" == *"/tmp/"* ]] && [[ "$@" == *".yaml"* || "$@" == *".yml"* || "$@" == *".json"* ]]; then
+        # Runnig synchronously
+        alacritty --class 'nvim' --title 'nvim' -e nvim "$@"
+    else
+    # Running asynchronously 
+    alacritty --class 'nvim' --title 'nvim' -e nvim "$@" &
+    fi
+fi

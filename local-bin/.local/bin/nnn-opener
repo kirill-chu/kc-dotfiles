@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+mime=$(xdg-mime query filetype "$1")
+
+case "$mime" in
+    application/vnd.efi.iso|application/x-iso9660-image)
+        udisksctl loop-setup -f "$1" --no-user-interaction >/dev/null 2>&1
+        ;;
+
+    text/html|application/xhtml+xml)
+        setsid -f xdg-open "$1" >/dev/null 2>&1
+        ;;
+    text/*|application/json|application/x-shellscript|inode/x-empty)
+        setsid -f "$HOME/.local/bin/ewrap" "$1" >/dev/null 2>&1
+        ;;
+    *)
+        setsid -f xdg-open "$1" >/dev/null 2>&1
+        ;;
+esac
+

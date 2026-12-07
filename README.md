@@ -32,5 +32,5 @@ stow nvim
 ## Dependies for some packages
 
 1. Neovim. I use nnn file manager as file explorer in Neovim with this plugin https://github.com/luukvbaal/nnn.nvim
-2. nnn. I use my on wrappers for edior and opener you should check some options in the bash config and replace them with yours.
+2. For some applications I use additional scripts (wrappers) and store them in ~/.local/bin.
 

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Rofi handle: -e cmd arg1 arg2 ...
+[ "$1" = "-e" ] && shift
+
+# Take name without path
+app_name=$(basename "$1")
+[ -z "$app_name" ] && app_name="Alacritty"
+
+# Here we can set specific parameters for app if needed, or set them in the desktop file
+# if [ "$app_name" = "nnn" ] && [ "$#" -eq 1 ]; then
+#     set -- nnn -AdiU
+# fi
+
+exec alacritty --class "$app_name,$app_name" -T "$app_name" -e "$@"
