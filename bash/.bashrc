@@ -1,22 +1,18 @@
-# ~/.bashrc — главный конфиг Bash.
-# Вся специфика вынесена в модули ~/.bash/*.sh.
-# Не выполнять для неинтерактивных shell (scp, rsync и т.п.).
+# ~/.bashrc — main Bash config.
+# All specific settins set in the modules ~/.config/bash
+
+# If not running interactively, don't do anything
 case $- in
     *i*) ;;
       *) return;;
 esac
 
-. $HOME/.bash/env
-. $HOME/.bash/history
-. $HOME/.bash/completion
-. $HOME/.bash/keybindings
-. $HOME/.bash/aliases
-. $HOME/.bash/title
-. $HOME/.bash/prompt
-. $HOME/.bash/nnn
-
-# Порядок важен: модули history/title/prompt дополняют PROMPT_COMMAND.
-# for _module in env history completion keybindings aliases title prompt nnn; do
-#     [ -f "$HOME/.bash/${_module}.sh" ] && . "$HOME/.bash/${_module}.sh"
-# done
-# unset _module
+# Loading modules
+. $HOME/.config/bash/env
+. $HOME/.config/bash/history
+. $HOME/.config/bash/completion
+. $HOME/.config/bash/keybindings
+. $HOME/.config/bash/aliases
+. $HOME/.config/bash/title
+. $HOME/.config/bash/prompt
+. $HOME/.config/bash/nnn

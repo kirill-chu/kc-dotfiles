@@ -11,7 +11,7 @@ _xterm_title_precmd() {
 _xterm_title_preexec() {
     # Пропускаем вызовы самого PROMPT_COMMAND и наших функций
     case "$BASH_COMMAND" in
-        _xterm_title_*|*PROMPT_COMMAND*|__bp_*|__vte_*)
+        _xterm_title_*|configure_prompt|*PROMPT_COMMAND*|__bp_*|__vte_*)
             return 0 ;;
     esac
     printf '\033]0;%s\a' "$BASH_COMMAND"
