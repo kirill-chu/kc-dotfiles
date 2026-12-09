@@ -16,3 +16,4 @@ esac
 . $HOME/.config/bash/title
 . $HOME/.config/bash/prompt
 . $HOME/.config/bash/nnn
+. $HOME/.cargo/env

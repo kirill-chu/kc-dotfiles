@@ -4,3 +4,4 @@ export QT_STYLE_OVERRIDE=kvantum
 
 [ -f "$HOME/.config/bash/env" ] && . "$HOME/.config/bash/env"
 [ -f "$HOME/.config/bash/nnn" ] && . "$HOME/.config/bash/nnn"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

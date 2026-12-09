@@ -19,9 +19,20 @@ return {
       end
       vim.cmd("bdelete! " .. bufnum)
     end
-  
+
+    local function focus_editor()
+      if vim.bo.filetype == "nnn" then
+        vim.cmd("wincmd l")
+      end
+    end
+    
+    -- Move to another split if nn split is active
     require("bufferline").setup({
       options = {
+        left_mouse_command = function(bufnum)
+          focus_editor()
+          vim.cmd("buffer " .. bufnum)
+        end,
         close_command = close_buf,
         right_mouse_command = close_buf,
         offsets = {
