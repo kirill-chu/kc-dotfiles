@@ -23,13 +23,27 @@ stow nvim
 # etc.
 ```
 
+# Notes
+
+## GNU Stow, configs, personalization and git
+
+Perhaps for some config files you should not use `stow` because these file can be changed by some themes or specific apps like [kc-themeflow](https://github.com/kirill-chu/kc-themeflow) or pywal. For example dunst is handled by kc-themflow in my setup and I just copy config to `~/.config/dunst` instead of `stow dunst`.  
+
+# Contain
 ## Config list
 
 - Bash
 - Neovim
 - GNU Stow
+- handlr-regex
+- dunst
+- xession
 
-## Dependies for some packages
+## Wrappers
+- nnn-opener
+- ewrap (editor wrapper for shell)
+
+## Dependencies for some packages
 
 1. Neovim. I use nnn file manager as file explorer in Neovim with this plugin https://github.com/luukvbaal/nnn.nvim
 2. For some applications I use additional scripts (wrappers) and store them in ~/.local/bin.
