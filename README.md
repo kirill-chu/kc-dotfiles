@@ -10,7 +10,7 @@ I use GNU Stow.
 
 Clone repository and go to the `kc-dotfiles` directory
 
-- First command for creating a confing file for GNU Stow
+- First command for creating a config file for GNU Stow
 ```shell
 stow -t $HOME stow
 ```

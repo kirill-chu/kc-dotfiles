@@ -25,8 +25,8 @@ return {
         vim.cmd("wincmd l")
       end
     end
-    
-    -- Move to another split if nn split is active
+
+    -- Move to another split if nnn split is active
     require("bufferline").setup({
       options = {
         left_mouse_command = function(bufnum)

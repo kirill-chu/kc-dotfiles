@@ -12,6 +12,7 @@ export NNN_TERMINAL="alacritty --title preview-tui"
 BLK="00" CHR="03" DIR="04" EXE="02" REG="07" HARDLINK="01" SYMLINK="0e"
 MISSING="00" ORPHAN="69" FIFO="d6" SOCK="01" OTHER="08"
 export NNN_FCOLORS="$BLK$CHR$DIR$EXE$REG$HARDLINK$SYMLINK$MISSING$ORPHAN$FIFO$SOCK$OTHER"
+export NNN_COLORS="12345678"
 
 # Функция n: запуск nnn с cd-on-quit и защитой от вложенности
 n() {

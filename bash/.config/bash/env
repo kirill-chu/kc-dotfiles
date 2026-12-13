@@ -13,7 +13,7 @@ export VISUAL="ewrap"
 export EDITOR="$VISUAL"
 
 # Прокси / no_proxy
-# export NO_PROXY="localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,vbr.p-77fe-1.pr.vmw.selectel.ru"
+# export NO_PROXY="localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12"
 # export ALL_PROXY=socks5://127.0.0.1:800
 # export HTTP_PROXY=http://127.0.0.1:801
 # export HTTPS_PROXY=http://127.0.0.1:801
