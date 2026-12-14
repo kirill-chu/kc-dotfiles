@@ -21,6 +21,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 -- spelling
-vim.opt.spell = true
+vim.opt.spell = false
 vim.opt.spelllang = {"en_us", "ru"}
+vim.opt.spelloptions = "camel"
 
