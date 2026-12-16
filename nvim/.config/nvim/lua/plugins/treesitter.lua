@@ -25,6 +25,10 @@ return {
       callback = function(ev)
         vim.treesitter.start()
 
+        if ev.match == "python" then
+          vim.bo.syntax = "on"
+        end
+
         if spell_langs[ev.match] then
           vim.wo.spell = true
         end

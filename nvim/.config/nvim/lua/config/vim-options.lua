@@ -25,3 +25,17 @@ vim.opt.spell = false
 vim.opt.spelllang = {"en_us", "ru"}
 vim.opt.spelloptions = "camel"
 
+vim.opt.list = true
+vim.opt.listchars = {
+  lead = "·",
+  tab = "→ ",
+  trail = "•",
+}
+
+-- PEP 8 (4 spaces instead of 8)
+vim.g.python_indent = {
+  open_paren = "shiftwidth()",
+  nested_paren = "shiftwidth()",
+  continue = "shiftwidth()",
+  closed_paren_align_last_line = false,
+}

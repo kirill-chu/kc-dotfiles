@@ -8,3 +8,5 @@ keymap.set({"n", "x"}, "<Up>", "gk", {})
 keymap.set("i", "<Down>", "<C-o>gj", {})
 keymap.set("i", "<Up>", "<C-o>gk", {})
 
+keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
+keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
